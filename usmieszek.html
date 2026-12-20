@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uśmieszek - Publikuj pliki</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        nav {
+            background-color: #161b22;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #30363d;
+        }
+        nav a {
+            color: #58a6ff;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 20px;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+            margin: 40px auto;
+            padding: 20px;
+            box-sizing: border-box;
+            flex: 1;
+        }
+        .box {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        h1, h2, h3 {
+            color: #ffffff;
+            margin-top: 0;
+        }
+        input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px 0;
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            color: #c9d1d9;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #238636;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        .btn:hover { background-color: #2ea043; }
+        .btn-blue { background-color: #1f6feb; }
+        .btn-blue:hover { background-color: #388bfd; }
+        .btn-red { background-color: #da3633; }
+        .btn-red:hover { background-color: #f85149; }
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #30363d;
+        }
+        .file-item:last-child { border-bottom: none; }
+        .file-item a {
+            color: #3fb950;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .file-item a:hover {
+            text-decoration: underline;
+        }
+        .hidden { display: none; }
+        footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #30363d;
+            font-size: 0.9em;
+            color: #8b949e;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div><strong>😊 Uśmieszek</strong></div>
+        <div>
+            <a href="index.html">Strona Główna</a>
+            <a href="usmieszek.html">😊 Uśmieszek</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>😊 Strefa Społeczności „Uśmieszek”</h1>
+        <p>Załóż konto i udostępniaj pliki za pomocą <code>blob_to_file</code>.</p>
+
+        <!-- Panel Logowania / Rejestracji -->
+        <div class="box">
+            <div id="widok-wylogowany">
+                <h3>Konto użytkownika</h3>
+                <input type="email" id="email" placeholder="Twój adres e-mail (np. jan@gmail.com)">
+                <input type="password" id="haslo" placeholder="Hasło">
+                <button class="btn" onclick="zaloguj()">Zaloguj się</button>
+                <button class="btn btn-blue" onclick="zarejestruj()">Utwórz konto</button>
+            </div>
+
+            <div id="widok-zalogowany" class="hidden">
+                <p>Zalogowano jako: <strong id="aktualny-user"></strong></p>
+                <button class="btn btn-red" onclick="wyloguj()">Wyloguj się</button>
+            </div>
+        </div>
+
+        <!-- Panel Publikowania Plików -->
+        <div id="box-publikuj" class="box hidden">
+            <h3>📤 Opublikuj nowy plik (blob_to_file)</h3>
+            <input type="file" id="wybor-pliku" style="margin-bottom: 15px; display: block;">
+            <button class="btn" onclick="publikujPlik()">Konwertuj i opublikuj</button>
+            <p id="status-wysylki"></p>
+        </div>
+
+        <!-- Lista Opublikowanych Plików -->
+        <div class="box">
+            <h3>📂 Opublikowane pliki</h3>
+            <div id="lista-plikow">Brak opublikowanych plików.</div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Organizacja Programistyczna. Podstrona Uśmieszek.
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. FUNKCJA BLOB_TO_FILE
+        // ==========================================
+        function blob_to_file(blob, fileName) {
+            return new File([blob], fileName, {
+                type: blob.type || "application/octet-stream",
+                lastModified: Date.now()
+            });
+        }
+
+        // ==========================================
+        // 2. SYSTEM KONT (BEZ GOOGLE)
+        // ==========================================
+        let uzytkownicy = JSON.parse(localStorage.getItem('org_users')) || {};
+        let zalogowany = localStorage.getItem('org_logged_user') || null;
+        let bazaPlikow = JSON.parse(localStorage.getItem('org_files')) || [];
+
+        function odswiezWidokKonta() {
+            if (zalogowany) {
+                document.getElementById('widok-wylogowany').classList.add('hidden');
+                document.getElementById('widok-zalogowany').classList.remove('hidden');
+                document.getElementById('box-publikuj').classList.remove('hidden');
+                document.getElementById('aktualny-user').textContent = zalogowany;
+            } else {
+                document.getElementById('widok-wylogowany').classList.remove('hidden');
+                document.getElementById('widok-zalogowany').classList.add('hidden');
+                document.getElementById('box-publikuj').classList.add('hidden');
+            }
+            wyswietlPliki();
+        }
+
+        function zarejestruj() {
+            const email = document.getElementById('email').value.trim();
+            const haslo = document.getElementById('haslo').value.trim();
+            if (!email || !haslo) return alert("Wpisz adres e-mail i hasło!");
+            if (uzytkownicy[email]) return alert("Konto z tym adresem już istnieje!");
+
+            uzytkownicy[email] = haslo;
+            localStorage.setItem('org_users', JSON.stringify(uzytkownicy));
+            zalogowany = email;
+            localStorage.setItem('org_logged_user', zalogowany);
+            odswiezWidokKonta();
+        }
+
+        function zaloguj() {
+            const email = document.getElementById('email').value.trim();
+            const haslo = document.getElementById('haslo').value.trim();
+            if (uzytkownicy[email] && uzytkownicy[email] === haslo) {
+                zalogowany = email;
+                localStorage.setItem('org_logged_user', zalogowany);
+                odswiezWidokKonta();
+            } else {
+                alert("Nieprawidłowy e-mail lub hasło!");
+            }
+        }
+
+        function wyloguj() {
+            zalogowany = null;
+            localStorage.removeItem('org_logged_user');
+            odswiezWidokKonta();
+        }
+
+        // ==========================================
+        // 3. PUBLIKOWANIE PLIKU PRZEZ BLOB_TO_FILE
+        // ==========================================
+        function publikujPlik() {
+            const input = document.getElementById('wybor-pliku');
+            const status = document.getElementById('status-wysylki');
+            const plikZrodlowy = input.files[0];
+
+            if (!plikZrodlowy) return alert("Wybierz plik z dysku!");
+
+            // Utworzenie obiektu Blob i konwersja na File przez blob_to_file
+            const blob = new Blob([plikZrodlowy], { type: plikZrodlowy.type });
+            const gotowyPlik = blob_to_file(blob, plikZrodlowy.name);
+
+            const czytnik = new FileReader();
+            czytnik.onload = function(event) {
+                const nowyWpis = {
+                    nazwa: gotowyPlik.name,
+                    rozmiar: (gotowyPlik.size / 1024).toFixed(1) + " KB",
+                    autor: zalogowany,
+                    dane: event.target.result
+                };
+
+                bazaPlikow.unshift(nowyWpis);
+                try {
+                    localStorage.setItem('org_files', JSON.stringify(bazaPlikow));
+                    status.textContent = "✅ Opublikowano plik: " + gotowyPlik.name;
+                    input.value = "";
+                    wyswietlPliki();
+                } catch (e) {
+                    status.textContent = "❌ Plik jest za duży dla pamięci przeglądarki (limit ok. 5 MB).";
+                }
+            };
+            czytnik.readAsDataURL(gotowyPlik);
+        }
+
+        function wyswietlPliki() {
+            const lista = document.getElementById('lista-plikow');
+            if (bazaPlikow.length === 0) {
+                lista.innerHTML = "Brak opublikowanych plików.";
+                return;
+            }
+
+            lista.innerHTML = "";
+            bazaPlikow.forEach(plik => {
+                const element = document.createElement('div');
+                element.className = 'file-item';
+                element.innerHTML = `
+                    <div>
+                        <strong>${plik.nazwa}</strong> (${plik.rozmiar})<br>
+                        <small>Autor: ${plik.autor}</small>
+                    </div>
+⬇️ Pobierz
+`;
+lista.appendChild(element);
+});
+}
+// Start aplikacji
+odswiezWidokKonta();
+
+</script>
+</body>
+</html>
