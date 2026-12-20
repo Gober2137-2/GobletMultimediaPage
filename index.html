@@ -3,133 +3,278 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Github - Goblet Multimedia</title>
+    <title>Organizacja Programistyczna & Uśmieszek</title>
     <style>
-        body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #0d1117; color: #c9d1d9; margin: 0; padding: 40px 20px; line-height: 1.6; }
-        .container { max-width: 900px; margin: 0 auto; }
-        .card { background-color: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 32px; margin-bottom: 24px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); }
-        .hero { text-align: center; padding: 40px 32px; }
-        h1 { margin-top: 0; color: #ffffff; font-size: 32px; margin-bottom: 12px; }
-        h2 { color: #ffffff; font-size: 22px; border-bottom: 1px solid #30363d; padding-bottom: 10px; margin-top: 0; }
-        h3 { color: #58a6ff; font-size: 18px; margin-top: 24px; margin-bottom: 10px; }
-        p { color: #8b949e; margin-bottom: 20px; }
-        .hero p { max-width: 680px; margin: 0 auto 28px auto; font-size: 16px; }
-        .btn { display: inline-block; background-color: #238636; color: #ffffff; text-decoration: none; font-weight: 600; padding: 14px 28px; border-radius: 6px; font-size: 16px; transition: background-color 0.2s; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            margin: 0;
+            padding: 0;
+        }
+        nav {
+            background-color: #161b22;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #30363d;
+        }
+        nav button {
+            background: none;
+            border: none;
+            color: #58a6ff;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-left: 20px;
+        }
+        nav button:hover {
+            text-decoration: underline;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .box {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        h1, h2, h3 {
+            color: #ffffff;
+            margin-top: 0;
+        }
+        input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px 0;
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            color: #c9d1d9;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #238636;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
         .btn:hover { background-color: #2ea043; }
-        ul { padding-left: 20px; margin-bottom: 0; }
-        li { margin-bottom: 10px; }
-        code { background-color: #21262d; color: #79c0ff; padding: 3px 6px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9em; }
-        pre { background-color: #010409; border: 1px solid #30363d; border-radius: 8px; padding: 16px; overflow-x: auto; margin: 12px 0; }
-        pre code { background-color: transparent; padding: 0; color: #c9d1d9; }
-        .table-wrapper { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-        th, td { text-align: left; padding: 12px; border-bottom: 1px solid #30363d; }
-        th { color: #ffffff; background-color: #21262d; }
-        tr:last-child td { border-bottom: none; }
-        .badge { display: inline-block; background-color: #1f6feb26; color: #58a6ff; border: 1px solid #1f6feb66; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 12px; }
-        .en-sub { color: #8b949e; font-style: italic; font-size: 0.92em; }
+        .btn-blue { background-color: #1f6feb; }
+        .btn-blue:hover { background-color: #388bfd; }
+        .btn-red { background-color: #da3633; }
+        .btn-red:hover { background-color: #f85149; }
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #30363d;
+        }
+        .file-item:last-child { border-bottom: none; }
+        .file-item a {
+            color: #3fb950;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .hidden { display: none; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="card hero">
-            <span class="badge">100% Offline • Pure Python • Zero Dependencies</span>
-            <h1>PYAI – Lokalny System Sztucznej Inteligencji</h1>
-            <p>Lekki asystent terminalowy napisany w czystym Pythonie bez zewnętrznych bibliotek. Wykorzystuje wbudowaną bazę danych <strong>SQLite (<code>a.ai</code>)</strong>, bezpieczny parser matematyczny (<code>ast</code>), izolowane środowiska projektowe oraz menedżer pakietów wiedzy z Wikipedii.</p>
-            <a href="pyai.zip" download class="btn">Pobierz pyai.zip</a>
+
+    <nav>
+        <div><strong>🚀 DevOrg</strong></div>
+        <div>
+            <button onclick="pokazSekcje('home')">Strona Główna</button>
+            <button onclick="pokazSekcje('usmieszek')">😊 Uśmieszek</button>
         </div>
-        <div class="card">
-            <h2>Szybki start <span class="en-sub">/ Quick Start</span></h2>
-            <p>Rozpakuj archiwum <code>pyai.zip</code> i uruchom bezpośrednio plik wykonywalny:</p>
-            <pre><code>pyai.exe</code></pre>
-        </div>
-        <div class="card">
-            <h2>Struktura projektu <span class="en-sub">/ Project Structure</span></h2>
-            <ul>
-                <li><code>pyai.exe</code> – Gotowy plik wykonywalny uruchamiający system bezpośrednio w Windows.</li>
-                <li><code>ai.py</code> – Główny punkt startowy, menu interaktywne oraz parser flag terminalowych.</li>
-                <li><code>silnik.py</code> – Silnik bazy danych SQLite, kalkulator naukowy, analiza pytań oraz moduł tłumaczenia słowo po słowie.</li>
-                <li><code>wiki_manager.py</code> – Instalator pakietów wiedzy z oficjalnych zrzutów Wikimedia (<code>.xml.bz2</code>) bezpośrednio do bazy <code>a.ai</code>.</li>
-                <li><code>a.ai</code> – Lokalna baza danych SQLite przechowująca artykuły, zagadki logiczne i słownik PL–EN.</li>
-                <li><code>about.md</code> / <code>EngAbout.md</code> – Pliki dokumentacji projektu (dwujęzyczna oraz angielska).</li>
-            </ul>
-        </div>
-        <div class="card">
-            <h2>Flagi i komendy terminalowe <span class="en-sub">/ CLI Flags &amp; Commands</span></h2>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Komenda / Command</th>
-                            <th>Opis (Polski)</th>
-                            <th>Description (English)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><code>pyai.exe</code></td>
-                            <td>Uruchamia główne menu interaktywne systemu Pyai.</td>
-                            <td>Launches the main interactive menu of the Pyai system.</td>
-                        </tr>
-                        <tr>
-                            <td><code>pyai.exe -freebox</code></td>
-                            <td>Uruchamia tryb swobodnej rozmowy i przeszukiwania bazy <code>a.ai</code>.</td>
-                            <td>Starts free chat mode and searches the <code>a.ai</code> knowledge base.</td>
-                        </tr>
-                        <tr>
-                            <td><code>pyai.exe -freebox -eng</code></td>
-                            <td>Uruchamia czat z włączonym tłumaczeniem po każdym wyrazie (<code>wyraz / eng</code>).</td>
-                            <td>Starts chat mode with word-by-word English translation enabled (<code>word / eng</code>).</td>
-                        </tr>
-                        <tr>
-                            <td><code>pyai.exe -sandbox "nazwa"</code></td>
-                            <td>Tworzy i otwiera izolowane środowisko robocze o podanej nazwie.</td>
-                            <td>Creates and opens an isolated workspace environment with the given name.</td>
-                        </tr>
-                        <tr>
-                            <td><code>pyai.exe wiki -install -pl</code></td>
-                            <td>Pobiera i instaluje polską Wikipedię do pliku <code>a.ai</code>.</td>
-                            <td>Downloads and installs the Polish Wikipedia into <code>a.ai</code>.</td>
-                        </tr>
-                        <tr>
-                            <td><code>pyai.exe wiki -install -en</code></td>
-                            <td>Pobiera i instaluje angielską Wikipedię do pliku <code>a.ai</code>.</td>
-                            <td>Downloads and installs the English Wikipedia into <code>a.ai</code>.</td>
-                        </tr>
-                        <tr>
-                            <td><code>pyai.exe wiki -install -&lt;kod&gt;</code></td>
-                            <td>Instaluje dowolną edycję językową Wikipedii (np. <code>-de</code>, <code>-es</code>, <code>-fr</code>, <code>-it</code>).</td>
-                            <td>Installs any Wikipedia language edition (e.g., <code>-de</code>, <code>-es</code>, <code>-fr</code>, <code>-it</code>).</td>
-                        </tr>
-                        <tr>
-                            <td><code>pyai.exe wiki -install -all</code></td>
-                            <td>Masowo pobiera i instaluje zestaw głównych języków (<code>pl, en, de, es, fr, it, uk, ru</code>).</td>
-                            <td>Batch-downloads and installs the core language pack (<code>pl, en, de, es, fr, it, uk, ru</code>).</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-        <div class="card">
-            <h2>Komendy wewnętrzne (wewnątrz trybów) <span class="en-sub">/ In-Mode Commands</span></h2>
-            <h3>Tryb Freebox (<code>-freebox</code>)</h3>
-            <ul>
-                <li><code>-eng</code> – Włącza lub wyłącza dopisywanie tłumaczenia angielskiego po każdym słowie (<code>wyraz / eng</code>).</li>
-                <li><code>slowo</code> – Pozwala ręcznie dodać nowe tłumaczenie (PL → EN) do bazy <code>a.ai</code>.</li>
-                <li><code>exit</code> – Zamyka tryb Freebox i wraca do menu głównego lub terminala.</li>
-            </ul>
-            <h3>Tryb Sandbox (<code>-sandbox</code>)</h3>
-            <ul>
-                <li><code>historia</code> – Wyświetla wszystkie komendy i notatki zapisane w bieżącej sesji.</li>
-                <li><code>zapisz</code> – Eksportuje logi sesji do pliku <code>sandbox_&lt;nazwa&gt;.txt</code> w katalogu projektu.</li>
-                <li><code>exit</code> – Zamyka środowisko Sandbox.</li>
-            </ul>
-            <h3>Moduł Matematyczny <span class="en-sub">/ Math Module</span></h3>
-            <ul>
-                <li><strong>Obsługiwane operacje i funkcje:</strong> <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>**</code> (potęgi), <code>sqrt(x)</code> (pierwiastek), <code>sin(x)</code>, <code>cos(x)</code>, <code>silnia(x)</code> (silnia), stałe <code>pi</code> i <code>e</code> oraz automatyczna zamiana na ułamki zwykłe.</li>
-                <li><code>wroc</code> / <code>exit</code> – Wyjście z kalkulatora i powrót do menu głównego.</li>
-            </ul>
+    </nav>
+
+    <!-- SEKCJA 1: STRONA GŁÓWNA -->
+    <div id="sekcja-home" class="container">
+        <div class="box" style="text-align: center;">
+            <h1>Organizacja Programistyczna</h1>
+            <p>Tworzymy otwarte narzędzia AI i projekty programistyczne.</p>
+            <hr style="border-color: #30363d; margin: 25px 0;">
+            <h2>📦 Pobierz PyAI</h2>
+            <p>Kliknij poniżej, aby pobrać paczkę <strong>pyai.zip</strong> bezpośrednio z naszego repozytorium.</p>
+            <a href="./pliki/pyai.zip" download="pyai.zip" class="btn">⬇️ Pobierz pyai.zip</a>
         </div>
     </div>
+
+    <!-- SEKCJA 2: UŚMIESZEK (BEZ GOOGLE, Z BLOB_TO_FILE) -->
+    <div id="sekcja-usmieszek" class="container hidden">
+        <h1>😊 Uśmieszek – Strefa Plików</h1>
+
+        <!-- Logowanie / Rejestracja -->
+        <div class="box">
+            <div id="widok-wylogowany">
+                <h3>Konto użytkownika (Gmail / E-mail)</h3>
+                <input type="email" id="email" placeholder="Wpisz swój adres e-mail (np. jan@gmail.com)">
+                <input type="password" id="haslo" placeholder="Wpisz hasło">
+                <button class="btn" onclick="zaloguj()">Zaloguj się</button>
+                <button class="btn btn-blue" onclick="zarejestruj()">Utwórz konto</button>
+            </div>
+
+            <div id="widok-zalogowany" class="hidden">
+                <p>Zalogowano jako: <strong id="aktualny-user"></strong></p>
+                <button class="btn btn-red" onclick="wyloguj()">Wyloguj się</button>
+            </div>
+        </div>
+
+        <!-- Publikowanie plików przez blob_to_file -->
+        <div id="box-publikuj" class="box hidden">
+            <h3>📤 Opublikuj plik (blob_to_file)</h3>
+            <input type="file" id="wybor-pliku" style="margin-bottom: 15px; display: block;">
+            <button class="btn" onclick="publikujPlik()">Konwertuj i opublikuj</button>
+            <p id="status-wysylki"></p>
+        </div>
+
+        <!-- Lista opublikowanych plików -->
+        <div class="box">
+            <h3>📂 Opublikowane pliki</h3>
+            <div id="lista-plikow">Brak opublikowanych plików.</div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. FUNKCJA BLOB_TO_FILE
+        // ==========================================
+        function blob_to_file(blob, fileName) {
+            return new File([blob], fileName, {
+                type: blob.type || "application/octet-stream",
+                lastModified: Date.now()
+            });
+        }
+
+        // ==========================================
+        // 2. NAWIGACJA MIĘDZY ZAKŁADKAMI
+        // ==========================================
+        function pokazSekcje(nazwa) {
+            document.getElementById('sekcja-home').classList.add('hidden');
+            document.getElementById('sekcja-usmieszek').classList.add('hidden');
+            document.getElementById('sekcja-' + nazwa).classList.remove('hidden');
+        }
+
+        // ==========================================
+        // 3. SYSTEM KONT (BEZ GOOGLE)
+        // ==========================================
+        let uzytkownicy = JSON.parse(localStorage.getItem('org_users')) || {};
+        let zalogowany = localStorage.getItem('org_logged_user') || null;
+        let bazaPlikow = JSON.parse(localStorage.getItem('org_files')) || [];
+
+        function odswiezWidokKonta() {
+            if (zalogowany) {
+                document.getElementById('widok-wylogowany').classList.add('hidden');
+                document.getElementById('widok-zalogowany').classList.remove('hidden');
+                document.getElementById('box-publikuj').classList.remove('hidden');
+                document.getElementById('aktualny-user').textContent = zalogowany;
+            } else {
+                document.getElementById('widok-wylogowany').classList.remove('hidden');
+                document.getElementById('widok-zalogowany').classList.add('hidden');
+                document.getElementById('box-publikuj').classList.add('hidden');
+            }
+            wyswietlPliki();
+        }
+
+        function zarejestruj() {
+            const email = document.getElementById('email').value.trim();
+            const haslo = document.getElementById('haslo').value.trim();
+            if (!email || !haslo) return alert("Wpisz adres e-mail i hasło!");
+            if (uzytkownicy[email]) return alert("Taki użytkownik już istnieje!");
+
+            uzytkownicy[email] = haslo;
+            localStorage.setItem('org_users', JSON.stringify(uzytkownicy));
+            zalogowany = email;
+            localStorage.setItem('org_logged_user', zalogowany);
+            odswiezWidokKonta();
+        }
+
+        function zaloguj() {
+            const email = document.getElementById('email').value.trim();
+            const haslo = document.getElementById('haslo').value.trim();
+            if (uzytkownicy[email] && uzytkownicy[email] === haslo) {
+                zalogowany = email;
+                localStorage.setItem('org_logged_user', zalogowany);
+                odswiezWidokKonta();
+            } else {
+                alert("Nieprawidłowy e-mail lub hasło!");
+            }
+        }
+
+        function wyloguj() {
+            zalogowany = null;
+            localStorage.removeItem('org_logged_user');
+            odswiezWidokKonta();
+        }
+
+        // ==========================================
+        // 4. PUBLIKOWANIE PLIKU Z BLOB_TO_FILE
+        // ==========================================
+        function publikujPlik() {
+            const input = document.getElementById('wybor-pliku');
+            const status = document.getElementById('status-wysylki');
+            const plikZrodlowy = input.files[0];
+
+            if (!plikZrodlowy) return alert("Wybierz plik z dysku!");
+
+            // Utworzenie obiektu Blob i konwersja przez blob_to_file
+            const blob = new Blob([plikZrodlowy], { type: plikZrodlowy.type });
+            const gotowyPlik = blob_to_file(blob, plikZrodlowy.name);
+
+            const czytnik = new FileReader();
+            czytnik.onload = function(event) {
+                const nowyWpis = {
+                    nazwa: gotowyPlik.name,
+                    rozmiar: (gotowyPlik.size / 1024).toFixed(1) + " KB",
+                    autor: zalogowany,
+                    dane: event.target.result
+                };
+
+                bazaPlikow.unshift(nowyWpis);
+                try {
+                    localStorage.setItem('org_files', JSON.stringify(bazaPlikow));
+                    status.textContent = "✅ Opublikowano plik: " + gotowyPlik.name;
+                    input.value = "";
+                    wyswietlPliki();
+                } catch (e) {
+                    status.textContent = "❌ Plik jest za duży dla pamięci przeglądarki (maks. ok. 5 MB).";
+                }
+            };
+            czytnik.readAsDataURL(gotowyPlik);
+        }
+
+        function wyswietlPliki() {
+const lista = document.getElementById('lista-plikow');
+if (bazaPlikow.length === 0) {
+lista.innerHTML = "Brak opublikowanych plików.";
+return;
+}
+lista.innerHTML = "";
+bazaPlikow.forEach(plik => {
+const element = document.createElement('div');
+element.className = 'file-item';
+element.innerHTML = <div> <strong>${plik.nazwa}</strong> (${plik.rozmiar})<br> <small>Autor: ${plik.autor}</small> </div> <a href="${plik.dane}" download="${plik.nazwa}">⬇️ Pobierz</a>;
+lista.appendChild(element);
+});
+}
+// Start aplikacji
+odswiezWidokKonta();
+
+
+</script>
 </body>
 </html>
