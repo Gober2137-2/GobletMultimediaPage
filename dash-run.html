@@ -24,9 +24,14 @@
         <div class="menu-orbit orbit-two"></div>
         <p class="eyebrow">Wybierz poziom</p>
         <h1>DASH RUN</h1>
+        <div class="menu-actions">
+          <button id="practiceModeButton" class="mode-button">TRYB TRENINGOWY</button>
+          <button id="editorButton" class="mode-button editor-button">EDYTOR POZIOMÓW</button>
+        </div>
         <div id="levelGrid" class="level-grid"></div>
         <div class="controls-card">
-          <div><kbd>SPACJA</kbd><span>Skok</span></div>
+          <div><kbd>SPACJA</kbd><span>Skok / Lot</span></div>
+          <div><kbd>P</kbd><span>Checkpoint</span></div>
           <div><kbd>R</kbd><span>Restart</span></div>
         </div>
       </section>
@@ -38,7 +43,30 @@
           <span id="progressText">0%</span>
         </div>
         <div class="progress-track"><div id="progressBar"></div></div>
+        <div id="modeBadge" class="mode-badge" hidden>TRENING</div>
         <button id="retryButton" class="retry-button" hidden>SPRÓBUJ PONOWNIE</button>
+      </section>
+
+      <section id="editor" class="screen editor-screen">
+        <canvas id="editorCanvas" aria-label="Edytor poziomów"></canvas>
+        <aside class="editor-panel">
+          <h2>Edytor</h2>
+          <div id="editorTools" class="editor-tools">
+            <button data-tool="spike" class="tool active">◢ Kolce</button>
+            <button data-tool="block" class="tool">■ Blok</button>
+            <button data-tool="portalGravity" class="tool">⬇ Grawitacja</button>
+            <button data-tool="portalShip" class="tool">▲ Statek</button>
+            <button data-tool="portalSpeed" class="tool">» Turbo</button>
+            <button data-tool="erase" class="tool">× Usuń</button>
+          </div>
+          <label>Prędkość <input id="editorSpeed" type="range" min="280" max="520" value="360"></label>
+          <label>Długość <input id="editorLength" type="range" min="3000" max="9000" step="500" value="6000"></label>
+          <div class="editor-actions">
+            <button id="playCustomButton" class="mode-button">TESTUJ</button>
+            <button id="saveCustomButton" class="mode-button editor-button">ZAPISZ</button>
+          </div>
+          <button id="clearEditorButton" class="plain-button">Wyczyść obiekty</button>
+        </aside>
       </section>
     </main>
     <script src="game.js"></script>
