@@ -1,0 +1,298 @@
+:root {
+  --ink: #090d21;
+  --panel: #11183a;
+  --cyan: #35e8ff;
+  --pink: #ff4ba7;
+  --yellow: #ffe56a;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--ink);
+  color: white;
+  font-family: "Outfit", system-ui, sans-serif;
+  touch-action: none;
+  user-select: none;
+}
+
+body {
+  background:
+    radial-gradient(circle at 50% -20%, rgba(53, 232, 255, .16), transparent 38%),
+    linear-gradient(145deg, #090d21, #15173a);
+}
+
+.game-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+}
+
+.topbar {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(16px, 4vw, 44px);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  background: rgba(7, 11, 31, .72);
+  backdrop-filter: blur(14px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Black Ops One", Impact, sans-serif;
+  letter-spacing: 2px;
+  font-size: clamp(18px, 2vw, 24px);
+}
+
+.brand b { color: var(--cyan); }
+
+.brand-mark {
+  width: 20px;
+  height: 20px;
+  border: 5px solid var(--cyan);
+  transform: rotate(45deg);
+  box-shadow: 0 0 18px rgba(53,232,255,.75);
+}
+
+.icon-button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 50%;
+  background: rgba(255,255,255,.06);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.icon-button:hover { border-color: var(--cyan); color: var(--cyan); }
+
+.screen {
+  position: absolute;
+  inset: 72px 0 0;
+  display: none;
+}
+
+.screen.active { display: block; }
+
+.menu-screen {
+  overflow: hidden;
+  text-align: center;
+  padding: clamp(28px, 6vh, 70px) 20px 20px;
+}
+
+.menu-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(53,232,255,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(53,232,255,.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+  pointer-events: none;
+}
+
+.eyebrow {
+  position: relative;
+  margin: 0 0 4px;
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+.menu-screen h1 {
+  position: relative;
+  margin: 0 0 clamp(24px, 5vh, 44px);
+  font-family: "Black Ops One", Impact, sans-serif;
+  font-size: clamp(46px, 8vw, 88px);
+  line-height: 1;
+  letter-spacing: 4px;
+  text-shadow: 5px 5px 0 #253273, 0 0 35px rgba(53,232,255,.22);
+}
+
+.level-grid {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(12px, 3vw, 24px);
+}
+
+.level-card {
+  position: relative;
+  min-height: 190px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 18px;
+  padding: 22px;
+  background: linear-gradient(145deg, rgba(25,34,78,.92), rgba(12,17,48,.92));
+  color: white;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 18px 45px rgba(0,0,0,.22);
+  transition: transform .18s, border-color .18s;
+}
+
+.level-card::before {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  right: -38px;
+  bottom: -55px;
+  border: 20px solid var(--accent);
+  transform: rotate(45deg);
+  opacity: .14;
+}
+
+.level-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--accent);
+}
+
+.level-card.locked { filter: saturate(.35); opacity: .62; }
+.level-card.locked::after { content: "🔒"; position: absolute; inset: 0; display: grid; place-items: center; background: rgba(8,11,31,.28); font-size: 24px; }
+
+.level-number {
+  display: block;
+  color: var(--accent);
+  font-family: "Black Ops One", Impact, sans-serif;
+  font-size: 40px;
+  line-height: 1;
+  text-align: left;
+}
+
+.level-card h2 {
+  margin: 16px 0 5px;
+  text-align: left;
+  font-size: 18px;
+}
+
+.level-card p {
+  margin: 0;
+  color: #9da7c9;
+  text-align: left;
+  font-size: 13px;
+}
+
+.attempts {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  color: #8e99bd;
+  font-size: 11px;
+}
+
+.controls-card {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 28px;
+  color: #aeb6d4;
+  font-size: 12px;
+}
+
+.controls-card div { display: flex; align-items: center; gap: 8px; }
+kbd {
+  border: 1px solid rgba(255,255,255,.18);
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  padding: 6px 9px;
+  background: rgba(255,255,255,.08);
+  color: white;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+.game-screen { background: #090d21; }
+#gameCanvas { width: 100%; height: 100%; display: block; }
+
+.game-hud {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  justify-content: space-between;
+  font-family: "Black Ops One", Impact, sans-serif;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 10px rgba(0,0,0,.5);
+  pointer-events: none;
+}
+
+.progress-track {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 18px;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(255,255,255,.12);
+  overflow: hidden;
+}
+
+#progressBar {
+  width: 0;
+  height: 100%;
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+  transition: width .08s linear;
+}
+
+.retry-button {
+  position: absolute;
+  left: 50%;
+  bottom: 62px;
+  transform: translateX(-50%);
+  border: 0;
+  border-radius: 9px;
+  padding: 13px 18px;
+  background: white;
+  color: #11152f;
+  font-family: "Outfit", sans-serif;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(0,0,0,.28);
+}
+
+.menu-orbit {
+  position: absolute;
+  border: 1px solid rgba(53,232,255,.08);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.orbit-one { width: 520px; height: 520px; left: -330px; top: -180px; }
+.orbit-two { width: 700px; height: 700px; right: -520px; bottom: -400px; }
+
+@media (max-width: 620px) {
+  .topbar { height: 58px; }
+  .screen { inset: 58px 0 0; }
+  .menu-screen { padding-top: 26px; }
+  .menu-screen h1 { margin-bottom: 24px; }
+  .level-grid { grid-template-columns: repeat(3, minmax(100px, 1fr)); gap: 8px; }
+  .level-card { min-height: 155px; padding: 14px 10px; }
+  .level-number { font-size: 28px; }
+  .level-card h2 { font-size: 14px; }
+  .level-card p { display: none; }
+  .controls-card { margin-top: 18px; }
+}

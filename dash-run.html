@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#090d21" />
+    <title>Dash Run</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect x=%226%22 y=%226%22 width=%2220%22 height=%2220%22 rx=%225%22 fill=%22%2335e8ff%22/></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <button id="homeButton" class="icon-button" aria-label="Menu">←</button>
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <span>DASH <b>RUN</b></span>
+        </div>
+        <button id="soundButton" class="icon-button" aria-label="Dźwięk">♪</button>
+      </header>
+
+      <section id="menu" class="screen menu-screen active">
+        <div class="menu-orbit orbit-one"></div>
+        <div class="menu-orbit orbit-two"></div>
+        <p class="eyebrow">Wybierz poziom</p>
+        <h1>DASH RUN</h1>
+        <div id="levelGrid" class="level-grid"></div>
+        <div class="controls-card">
+          <div><kbd>SPACJA</kbd><span>Skok</span></div>
+          <div><kbd>R</kbd><span>Restart</span></div>
+        </div>
+      </section>
+
+      <section id="game" class="screen game-screen">
+        <canvas id="gameCanvas" aria-label="Plansza gry Dash Run"></canvas>
+        <div class="game-hud">
+          <span id="levelName">Poziom 1</span>
+          <span id="progressText">0%</span>
+        </div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <button id="retryButton" class="retry-button" hidden>SPRÓBUJ PONOWNIE</button>
+      </section>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>

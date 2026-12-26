@@ -99,6 +99,7 @@
         <div>
             <button onclick="pokazSekcje('home')">Strona Główna</button>
             <button onclick="pokazSekcje('usmieszek')">😊 Uśmieszek</button>
+            <button onclick="window.location.href='dash-run.html'">🎮 Dash Run</button>
         </div>
     </nav>
 
@@ -110,7 +111,7 @@
             <hr style="border-color: #30363d; margin: 25px 0;">
             <h2>📦 Pobierz PyAI</h2>
             <p>Kliknij poniżej, aby pobrać paczkę <strong>pyai.zip</strong> bezpośrednio z naszego repozytorium.</p>
-            <a href="./pliki/pyai.zip" download="pyai.zip" class="btn">⬇️ Pobierz pyai.zip</a>
+            <a href="./pyai.zip" download="pyai.zip" class="btn">⬇️ Pobierz pyai.zip</a>
         </div>
     </div>
 
@@ -267,7 +268,7 @@ lista.innerHTML = "";
 bazaPlikow.forEach(plik => {
 const element = document.createElement('div');
 element.className = 'file-item';
-element.innerHTML = <div> <strong>${plik.nazwa}</strong> (${plik.rozmiar})<br> <small>Autor: ${plik.autor}</small> </div> <a href="${plik.dane}" download="${plik.nazwa}">⬇️ Pobierz</a>;
+element.innerHTML = `<div> <strong>${plik.nazwa}</strong> (${plik.rozmiar})<br> <small>Autor: ${plik.autor}</small> </div> <a href="${plik.dane}" download="${plik.nazwa}">⬇️ Pobierz</a>`;
 lista.appendChild(element);
 });
 }
