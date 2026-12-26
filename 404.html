@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video - Goblet Multimedia</title>
+</head>
+<body>
+    <p>Otwieranie udostępnionego video...</p>
+    <script>
+        const path = window.location.pathname;
+        const match = path.match(/\/(?:share|shere)\/([^/]+)\.html$/);
+        const slug = match ? match[1] : null;
+        if (slug) {
+            window.location.replace('../?section=video&shared=' + encodeURIComponent(slug));
+        } else {
+            window.location.replace('../');
+        }
+    </script>
+</body>
+</html>

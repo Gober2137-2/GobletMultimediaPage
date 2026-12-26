@@ -77,6 +77,18 @@
             color: #8b949e;
             text-align: center;
         }
+        .ad-slot img,
+        .ad-slot iframe {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            border: 0;
+            border-radius: 6px;
+        }
+        .ad-preview {
+            margin-top: 10px;
+            text-align: left;
+        }
         .video-form input,
         .video-form textarea {
             width: 100%;
@@ -213,11 +225,20 @@
                     <p id="video-status"></p>
                     <p><small>Pliki publikowane przez tę stronę są zapisane tylko w tej przeglądarce. Do wspólnego hostingu wielu użytkowników potrzebny jest serwer lub usługa storage.</small></p>
                 </div>
+                <div class="box video-form">
+                    <h2>Publikuj reklamę</h2>
+                    <input id="ad-title" type="text" placeholder="Nazwa reklamy" maxlength="100">
+                    <input id="ad-url" type="url" placeholder="Link docelowy reklamy">
+                    <input id="ad-image" type="file" accept="image/*">
+                    <input id="ad-image-url" type="url" placeholder="Lub wklej link do obrazka reklamy">
+                    <button class="btn btn-blue" id="publish-ad" type="button">Opublikuj reklamę</button>
+                    <p id="ad-status"></p>
+                </div>
                 <div id="video-grid" class="video-grid"></div>
             </main>
             <aside class="ad-slot" aria-label="Miejsce na reklamę">
                 <strong>REKLAMA</strong>
-                <p>Miejsce na baner AdSense lub własną reklamę.</p>
+                <div id="ad-preview" class="ad-preview">Brak opublikowanej reklamy.</div>
             </aside>
         </div>
     </div>

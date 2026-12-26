@@ -1,14 +1,18 @@
 (function () {
     const dbName = 'GobletVideoLibrary';
     const storeName = 'videos';
+    const adStoreName = 'ads';
 
     function openDatabase() {
         return new Promise((resolve, reject) => {
-            const request = indexedDB.open(dbName, 1);
+            const request = indexedDB.open(dbName, 2);
             request.onupgradeneeded = () => {
                 const db = request.result;
                 if (!db.objectStoreNames.contains(storeName)) {
                     db.createObjectStore(storeName, { keyPath: 'id' });
+                }
+                if (!db.objectStoreNames.contains(adStoreName)) {
+                    db.createObjectStore(adStoreName, { keyPath: 'id' });
                 }
             };
             request.onsuccess = () => resolve(request.result);
@@ -16,10 +20,10 @@
         });
     }
 
-    function dbAction(mode, action) {
+    function dbAction(mode, action, targetStoreName) {
         return openDatabase().then(db => new Promise((resolve, reject) => {
-            const transaction = db.transaction(storeName, mode);
-            const store = transaction.objectStore(storeName);
+            const transaction = db.transaction(targetStoreName || storeName, mode);
+            const store = transaction.objectStore(targetStoreName || storeName);
             const request = action(store);
             request.onsuccess = () => resolve(request.result);
             request.onerror = () => reject(request.error);
@@ -44,6 +48,17 @@
         const element = document.createElement('span');
         element.textContent = value;
         return element.innerHTML;
+    }
+
+    function makeShareSlug(title) {
+        const slug = title
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, '')
+            .slice(0, 32);
+        return (slug || 'video') + '-' + Date.now().toString(36);
     }
 
     async function publishVideo() {
@@ -74,6 +89,7 @@
         try {
             await dbAction('readwrite', store => store.put({
                 id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+                slug: makeShareSlug(title),
                 title,
                 description,
                 blob: file || null,
@@ -144,21 +160,37 @@
             const actions = document.createElement('div');
             actions.className = 'video-actions';
 
+            const shareButton = document.createElement('button');
+            shareButton.className = 'btn btn-blue';
+            shareButton.type = 'button';
+            shareButton.textContent = 'Skopiuj link';
+            shareButton.onclick = async () => {
+                const slug = video.slug || makeShareSlug(video.title);
+                if (!video.slug) {
+                    video.slug = slug;
+                    await dbAction('readwrite', store => store.put(video));
+                }
+                const shareUrl = new URL(
+                    'share/' + encodeURIComponent(slug) + '.html',
+                    window.location.href
+                ).href;
+                if (navigator.share) {
+                    await navigator.share({ title: video.title, url: shareUrl });
+                } else {
+                    await navigator.clipboard.writeText(shareUrl);
+                    shareButton.textContent = 'Skopiowano';
+                }
+            };
+            actions.appendChild(shareButton);
+
             if (video.url) {
-                const shareButton = document.createElement('button');
-                shareButton.className = 'btn btn-blue';
-                shareButton.type = 'button';
-                shareButton.textContent = 'Udostępnij';
-                shareButton.onclick = async () => {
-                    const shareUrl = video.url;
-                    if (navigator.share) {
-                        await navigator.share({ title: video.title, url: shareUrl });
-                    } else {
-                        await navigator.clipboard.writeText(shareUrl);
-                        shareButton.textContent = 'Skopiowano';
-                    }
-                };
-                actions.appendChild(shareButton);
+                const youtubeButton = document.createElement('a');
+                youtubeButton.className = 'btn';
+                youtubeButton.textContent = 'Otwórz YouTube';
+                youtubeButton.href = video.url;
+                youtubeButton.target = '_blank';
+                youtubeButton.rel = 'noopener';
+                actions.appendChild(youtubeButton);
             }
 
             const deleteButton = document.createElement('button');
@@ -175,6 +207,88 @@
     }
 
     document.getElementById('publish-video').addEventListener('click', publishVideo);
+    async function publishAd() {
+        const titleInput = document.getElementById('ad-title');
+        const targetInput = document.getElementById('ad-url');
+        const imageInput = document.getElementById('ad-image');
+        const imageUrlInput = document.getElementById('ad-image-url');
+        const status = document.getElementById('ad-status');
+        const title = titleInput.value.trim();
+        const targetUrl = targetInput.value.trim();
+        const imageFile = imageInput.files[0];
+        const imageUrl = imageUrlInput.value.trim();
+
+        if (!title) {
+            status.textContent = 'Wpisz nazwę reklamy.';
+            return;
+        }
+        if (!imageFile && !imageUrl) {
+            status.textContent = 'Dodaj obrazek lub link do obrazka.';
+            return;
+        }
+
+        try {
+            await dbAction('readwrite', store => store.put({
+                id: 'main',
+                title,
+                targetUrl,
+                imageFile: imageFile || null,
+                imageUrl,
+                createdAt: Date.now()
+            }), adStoreName);
+            titleInput.value = '';
+            targetInput.value = '';
+            imageInput.value = '';
+            imageUrlInput.value = '';
+            status.textContent = 'Reklama opublikowana.';
+            await renderAd();
+        } catch (error) {
+            status.textContent = 'Nie udało się opublikować reklamy: ' + error.message;
+        }
+    }
+
+    async function renderAd() {
+        const preview = document.getElementById('ad-preview');
+        if (!preview) return;
+        try {
+            const ad = await dbAction('readonly', store => store.get('main'), adStoreName);
+            if (!ad) {
+                preview.textContent = 'Brak opublikowanej reklamy.';
+                return;
+            }
+            preview.replaceChildren();
+            let link;
+            if (ad.targetUrl) {
+                link = document.createElement('a');
+                link.href = ad.targetUrl;
+                link.target = '_blank';
+                link.rel = 'noopener';
+            } else {
+                link = document.createElement('span');
+            }
+            if (ad.imageFile) {
+                const image = document.createElement('img');
+                image.src = URL.createObjectURL(ad.imageFile);
+                image.alt = ad.title;
+                link.appendChild(image);
+            } else if (ad.imageUrl) {
+                const image = document.createElement('img');
+                image.src = ad.imageUrl;
+                image.alt = ad.title;
+                link.appendChild(image);
+            }
+            const title = document.createElement('p');
+            title.textContent = ad.title;
+            link.appendChild(title);
+            preview.appendChild(link);
+        } catch (_) {
+            preview.textContent = 'Nie udało się odczytać reklamy.';
+        }
+    }
+
+    document.getElementById('publish-ad').addEventListener('click', publishAd);
     document.addEventListener('DOMContentLoaded', renderVideos);
+    document.addEventListener('DOMContentLoaded', renderAd);
     window.addEventListener('pageshow', renderVideos);
+    window.addEventListener('pageshow', renderAd);
 })();
